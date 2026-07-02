@@ -1,0 +1,66 @@
+/* ============================================================
+   themes.css — Variables de color y modo claro/oscuro
+   Cambiá cualquier color acá y toda la app lo hereda.
+   ============================================================ */
+
+:root {
+  /* Superficies y texto (modo claro) */
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f8;
+  --text: #26263a;
+  --muted: #6f6f87;
+  --border: #e2e4f0;
+
+  /* Acentos generales */
+  --primary: #7c6cf0;
+  --primary-soft: #ece9fd;
+  --ok: #3bb273;
+  --warn: #e6a23c;
+  --bad: #e05b5b;
+
+  /* Colores de las 4 áreas de vida */
+  --c-espiritual: #a78bfa;
+  --c-espiritual-soft: #f1eafe;
+  --c-mental: #55b3f3;
+  --c-mental-soft: #e4f2fd;
+  --c-fisica: #58c98b;
+  --c-fisica-soft: #e3f7ec;
+  --c-economica: #e0b23c;
+  --c-economica-soft: #faf2da;
+
+  --gold: #f6c453;
+
+  --shadow: 0 4px 18px rgba(50, 50, 90, 0.09);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+[data-theme="dark"] {
+  --bg: #14151f;
+  --surface: #1e2031;
+  --surface-2: #272a40;
+  --text: #ecebf7;
+  --muted: #9c9bb4;
+  --border: #323550;
+
+  --primary-soft: #2d2a4d;
+  --c-espiritual-soft: #322a4a;
+  --c-mental-soft: #21344a;
+  --c-fisica-soft: #21402f;
+  --c-economica-soft: #403622;
+
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Transición suave al cambiar de tema */
+body,
+.card,
+.sidebar,
+.topbar,
+input,
+select,
+textarea,
+button {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}

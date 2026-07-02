@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Centro de Vida 🌱</title>
+  <!-- PWA: instalable y 100% offline -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#7c6cf0">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="description" content="Dashboard personal de crecimiento con un blob kawaii que evoluciona con tus hábitos. Tus datos viven solo en tu dispositivo.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><ellipse cx='50' cy='55' rx='40' ry='35' fill='%238fe3c9'/><circle cx='38' cy='48' r='6' fill='%232d2a33'/><circle cx='62' cy='48' r='6' fill='%232d2a33'/><path d='M42 62 Q50 70 58 62' stroke='%232d2a33' stroke-width='4' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <!--
+    Chart.js por CDN. Para uso 100% offline podés descargar
+    https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js
+    a assets/vendor/chart.umd.min.js y cambiar el src de abajo.
+    La app funciona igual sin Chart.js (los gráficos muestran un aviso).
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Google Identity Services (FASE 2: OAuth). Si no hay internet,
+       la app funciona igual; solo se desactivan las funciones de Google. -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- Pantalla de login / creación de PIN (auth.js la completa) -->
+  <div id="login-screen" class="login-screen hidden"></div>
+
+  <!-- Estructura principal de la app -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <button id="nav-toggle" class="icon-btn nav-toggle" aria-label="Abrir menú">☰</button>
+      <div class="brand">🌱 <span>Mi Centro de Vida</span></div>
+      <div class="topbar-right">
+        <div id="level-chip" class="level-chip" title="Nivel general del blob"></div>
+        <button id="sound-toggle" class="icon-btn" title="Sonidos on/off">🔇</button>
+        <button id="theme-toggle" class="icon-btn" title="Modo claro/oscuro">🌙</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav id="sidebar" class="sidebar">
+        <!-- Mini blob siempre visible -->
+        <div id="mini-blob" class="mini-blob" title="Ir al panel del personaje"></div>
+        <div id="nav-links" class="nav-links"></div>
+      </nav>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+
+  <!-- Capas globales -->
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast-container"></div>
+  <div id="modal-root"></div>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    // Service worker: caché offline + carga instantánea (PWA).
+    // Solo funciona en https o localhost; en file:// se ignora.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((e) => {
+          console.warn('Service worker no registrado:', e);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
